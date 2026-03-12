@@ -255,8 +255,8 @@ wheels = [
 
 [[package]]
 name = "cactus-client"
-version = "0.1.2"
-source = { git = "https://github.com/synergy-au/cactus-client.git?branch=p224288-s-all-01-admin-plugin#a161bde028601d7e21c525deaa2f069b80564034" }
+version = "0.1.3"
+source = { git = "https://github.com/synergy-au/cactus-client?branch=224288-s-all-01-admin-plugin#788d50e888177bbb198f9a1ca8de936210a3b4a2" }
 dependencies = [
     { name = "aiohttp" },
     { name = "apluggy" },
@@ -293,7 +293,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "apluggy", specifier = ">=1.1.2" },
-    { name = "cactus-client", git = "https://github.com/synergy-au/cactus-client.git?branch=p224288-s-all-01-admin-plugin" },
+    { name = "cactus-client", git = "https://github.com/synergy-au/cactus-client?branch=224288-s-all-01-admin-plugin" },
     { name = "envoy", git = "https://github.com/bsgip/envoy.git?branch=main" },
     { name = "sqlalchemy", specifier = ">=2.0.48" },
 ]
@@ -566,14 +566,10 @@ dependencies = [
 [[package]]
 name = "envoy-schema"
 version = "0.31.1"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/synergy-au/envoy-schema.git?rev=v0.31.1-storage.0.6.0#74111fdccc7f66cef8f5ca318807484fc45c6816" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-xml", extra = ["lxml"] },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/c7/4815f43ff1ed6238c1854f5c4c8c2cdec77d614451ddb576b54e0401057c/envoy_schema-0.31.1.tar.gz", hash = "sha256:18b100a785e560da8bf70405a7c467f77736057c603484539f5ab46546f4c67d", size = 40235, upload-time = "2026-01-22T22:38:06.816Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/c4/b7f8448c88ec5449f70059b9c47436e60ba210454bf851e0199ef350d62f/envoy_schema-0.31.1-py3-none-any.whl", hash = "sha256:cedba9e155287a54bb8f021c1499ee93ace6bcf680c3cfbfc1b60afee9c66cb0", size = 53032, upload-time = "2026-01-22T22:38:05.397Z" },
 ]
 
 [[package]]

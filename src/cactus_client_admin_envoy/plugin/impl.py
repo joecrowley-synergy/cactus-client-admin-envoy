@@ -15,4 +15,11 @@ hookimpl = apluggy.HookimplMarker(project_name)
 async def admin_device_register(
     resolved_params: dict[str, Any], step: StepExecution, context: ExecutionContext
 ) -> ActionResult:
-    return await end_device.create_end_device(step, context)
+    await end_device.create_end_device(step, context)
+    return ActionResult.done()
+
+@hookimpl
+async def admin_teardown(step: StepExecution, context: ExecutionContext) -> ActionResult:
+    await end_device.delete_end_device(step, context)
+    return ActionResult.done()
+    

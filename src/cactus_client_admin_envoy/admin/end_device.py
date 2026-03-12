@@ -6,6 +6,7 @@ from envoy.server.model import Site, Aggregator, AggregatorCertificateAssignment
 from cactus_client.model.context import ExecutionContext
 from cactus_client.model.execution import ActionResult, StepExecution
 from cactus_test_definitions.server.test_procedures import ClientType
+import sqlalchemy as sa
 
 from cactus_client_admin_envoy.admin import database
 
@@ -13,7 +14,7 @@ STANDARD_LFDI_PREFIX = "ABCDE1234567890ABCDE1234567890AB"
 
 logger = logging.getLogger(__name__)
 
-async def create_end_device(step: StepExecution, context: ExecutionContext) -> ActionResult:
+async def create_end_device(step: StepExecution, context: ExecutionContext) -> None:
     # Create an AsyncSession
     logger.info("Attempting to create device")
     async with database.begin_session() as session:
@@ -63,7 +64,22 @@ async def create_end_device(step: StepExecution, context: ExecutionContext) -> A
         )
         await session.commit()
 
-    return ActionResult.done()
+
+async def delete_end_device(step: StepExecution, context: ExecutionContext) -> None:
+    async with database.begin_session() as session:
+        client_context = context.clients_by_alias[step.client_alias]
+        client_config = client_context.client_config
+
+        lfdi = client_config.lfdi
+        
+        if client_config.type is ClientType.DEVICE:
+            stmt = sa.select(Site).where(Site.lfdi == lfdi)
+            devices = await session.scalars(stmt)
+            device = devices.one()
+            await session.delete(device)
+
+        await session.commit()
+
 
 
 
