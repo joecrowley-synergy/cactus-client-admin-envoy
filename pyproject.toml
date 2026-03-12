@@ -7,8 +7,33 @@ authors = [
     { name = "Joe Crowley", email = "joseph.crowley@synergy.net.au" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "apluggy>=1.1.2",
+    "cactus-client",
+    "envoy",
+    "sqlalchemy>=2.0.48",
+]
+
+[project.entry-points."cactus_client.admin"]
+admin_entry = "cactus_client_admin_envoy.plugin.impl"
+
+[[tool.mypy.overrides]]
+module = ["apluggy.*", "apluggy"]
+ignore_missing_imports = true
 
 [build-system]
 requires = ["uv_build>=0.9.11,<0.10.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "ruff>=0.15.5",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.uv.sources]
+cactus-client = { git = "https://github.com/synergy-au/cactus-client.git", branch = "p224288-s-all-01-admin-plugin" }
+envoy = { git = "https://github.com/bsgip/envoy.git", branch = "main" }
